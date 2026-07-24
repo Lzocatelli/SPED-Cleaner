@@ -4,10 +4,10 @@ Script em Python que corrige arquivos SPED (ECD/ECF) corrompidos por problemas d
 codificação de caracteres, preparando-os para validação no PVA sem exigir
 retrabalho manual.
 
-> ⚠️ Todos os dados, nomes de empresas e trechos de arquivo usados nos exemplos
+> Todos os dados, nomes de empresas e trechos de arquivo usados nos exemplos
 > abaixo são **fictícios**, criados apenas para fins de demonstração.
 
-## 📖 Sobre o projeto
+## Sobre o projeto
 
 Uma forma simples de explicar o "porquê" deste script é usando o método **STAR**:
 
@@ -38,16 +38,16 @@ O arquivo gerado (`_corrigido`) passou na validação do PVA sem erros de
 formatação, processando arquivos de dezenas de milhares de linhas em poucos
 segundos, sem qualquer edição manual.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-- 🔧 Remove quebras de linha soltas (`\r` sem `\n` associado)
-- 🔤 Corrige sequências de bytes corrompidos (mojibake) mais comuns em arquivos
+- Remove quebras de linha soltas (`\r` sem `\n` associado)
+- Corrige sequências de bytes corrompidos (mojibake) mais comuns em arquivos
   SPED gerados/reabertos com encoding incorreto
-- 🧹 Remove caracteres não-ASCII remanescentes (substituídos por espaço)
+- Remove caracteres não-ASCII remanescentes (substituídos por espaço)
 - ␣ Colapsa múltiplos espaços em um único espaço
-- ✂️ Remove espaços soltos antes do delimitador final `||` de cada linha
-- 📊 Mostra estatísticas de linhas lidas/corrigidas e tempo de execução
-- 💾 Nunca sobrescreve o arquivo original — sempre gera um novo `*_corrigido`
+- Remove espaços soltos antes do delimitador final `||` de cada linha
+- Mostra estatísticas de linhas lidas/corrigidas e tempo de execução
+- Nunca sobrescreve o arquivo original — sempre gera um novo `*_corrigido`
 
 ### Tabela de correções conhecidas
 
@@ -61,7 +61,7 @@ segundos, sem qualquer edição manual.
 | `\xc3\xb5` | `õ` gravado em UTF-8 | `o` |
 | demais bytes 128–255 | qualquer outro caractere não-ASCII | espaço `" "` |
 
-## 🧪 Exemplo (dados fictícios)
+## Exemplo (dados fictícios)
 
 **Antes** (linha de um registro `0000` corrompida):
 
@@ -87,7 +87,7 @@ INFO: Nenhuma quebra de linha detectada.
 Arquivo salvo: ecd_comercio_ficticio_corrigido.txt
 ```
 
-## 🚀 Como usar
+## Como usar
 
 ### Pré-requisitos
 
@@ -108,7 +108,7 @@ O arquivo corrigido será salvo ao lado do original, com o sufixo
 2. Arraste o arquivo `.txt` do SPED sobre o `limpar_ecd.bat`.
 3. O arquivo corrigido será gerado na mesma pasta do original.
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 ```
 SPED-Cleaner/
@@ -117,7 +117,7 @@ SPED-Cleaner/
 └── README.md
 ```
 
-## ⚠️ Limitações
+## Limitações
 
 - Corrige apenas os padrões de corrupção mapeados na tabela acima; encodings
   muito diferentes do observado podem exigir novos padrões de substituição.
@@ -127,12 +127,12 @@ SPED-Cleaner/
 - Não substitui o processo de validação oficial: sempre rode o arquivo
   corrigido no PVA (ou no validador do seu sistema) antes de transmitir.
 
-## 🤝 Contribuindo
+## Contribuindo
 
 Encontrou um novo padrão de corrupção de bytes em algum arquivo SPED? Abra uma
 issue ou envie um pull request com o padrão encontrado e o trecho (fictício)
 que reproduz o problema.
 
-## 📄 Licença
+## Licença
 
 Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais detalhes.
