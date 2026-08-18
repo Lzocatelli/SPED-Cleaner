@@ -9,9 +9,9 @@ retrabalho manual.
 
 ## Sobre o projeto
 
-Uma forma simples de explicar o "porquê" deste script é usando o método **STAR**:
+Uma forma simples de explicar o "porquê" deste script:
 
-**Situação**
+
 Um arquivo SPED ECD, gerado por um sistema contábil de terceiros, apresentava
 falha na hora de validar no PVA. O arquivo misturava quebras de linha soltas
 (`\r` sem `\n`), caracteres acentuados gravados em UTF-8 dentro de um arquivo
@@ -19,13 +19,13 @@ que o programa validador esperava em ISO-8859-1/Windows-1252, e espaços
 sobrando antes do delimitador final de cada registro (`||`). O resultado eram
 milhares de erros de leitura, tornando inviável a correção linha por linha.
 
-**Tarefa**
+
 Era preciso higienizar o arquivo inteiro — sem alterar sua estrutura de
 registros — corrigindo os bytes corrompidos, removendo lixo de formatação e
 mantendo a contagem de linhas o mais próxima possível do arquivo original,
 para não perder nenhum registro contábil.
 
-**Ação**
+
 Desenvolvi o `limpar_ecd.py`, um script que processa o arquivo em modo binário
 (evitando decodificar erroneamente antes da hora), aplica uma tabela de
 substituição para as sequências de bytes corrompidas mais comuns, remove
@@ -33,7 +33,7 @@ caracteres não-ASCII residuais, colapsa espaços duplicados e "apara" espaços
 soltos antes do `||` final de cada linha — tudo isso registrando quantas
 linhas foram lidas e corrigidas, para conferência.
 
-**Resultado**
+
 O arquivo gerado (`_corrigido`) passou na validação do PVA sem erros de
 formatação, processando arquivos de dezenas de milhares de linhas em poucos
 segundos, sem qualquer edição manual.
