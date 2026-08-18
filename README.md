@@ -20,8 +20,8 @@ sobrando antes do delimitador final de cada registro (`||`). O resultado eram
 milhares de erros de leitura, tornando inviável a correção linha por linha.
 
 
-Era preciso higienizar o arquivo inteiro — sem alterar sua estrutura de
-registros — corrigindo os bytes corrompidos, removendo lixo de formatação e
+Era preciso higienizar o arquivo inteiro, sem alterar sua estrutura de
+registros, corrigindo os bytes corrompidos, removendo lixo de formatação e
 mantendo a contagem de linhas o mais próxima possível do arquivo original,
 para não perder nenhum registro contábil.
 
@@ -126,13 +126,3 @@ SPED-Cleaner/
   de tentar "adivinhar" o caractere original.
 - Não substitui o processo de validação oficial: sempre rode o arquivo
   corrigido no PVA (ou no validador do seu sistema) antes de transmitir.
-
-## Contribuindo
-
-Encontrou um novo padrão de corrupção de bytes em algum arquivo SPED? Abra uma
-issue ou envie um pull request com o padrão encontrado e o trecho (fictício)
-que reproduz o problema.
-
-## Licença
-
-Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais detalhes.
